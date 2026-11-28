@@ -92,81 +92,6 @@ main {
   background: #120f17;
 }
 
-.profile-badges {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.profile-badges .profile-badge:disabled {
-  opacity: 1;
-}
-
-.profile-badge-content {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.profile-badge-content svg {
-  flex-shrink: 0;
-}
-
-.hero-roles {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 24px;
-}
-
-.role-star {
-  cursor: default;
-}
-
-.role-star .inner-content {
-  padding: 10px 18px;
-  font-size: 13px;
-  font-weight: 400;
-  color: #aaa;
-  background: rgba(5, 5, 5, 0.78);
-  backdrop-filter: blur(10px);
-  border-color: rgba(255, 255, 255, 0.1);
-  border-radius: 999px;
-}
-
-.role-star.star-border-container {
-  border-radius: 999px;
-}
-
-@media (max-width: 600px) {
-  .hero-roles {
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 20px;
-  }
-
-  .role-star .inner-content {
-    padding: 9px 14px;
-    font-size: 11px;
-  }
-}
-
-.pixel-background {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-}
-
-.pixel-background > * {
-  width: 100%;
-  height: 100%;
-}
-
 .hero-dock {
   position: relative;
   width: 100%;
@@ -187,13 +112,6 @@ main {
   min-height: calc(100vh - 160px);
   overflow: hidden;
   background: #050505;
-}
-
-.projects-plasma {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
 }
 
 .projects-content {
@@ -344,101 +262,524 @@ main {
   outline-offset: 4px;
 }
 
-.site-nav {
+/* Global Mesh Drift background */
+.app {
   position: relative;
-  z-index: 1000;
-  height: 74px;
+  isolation: isolate;
+  min-height: 100vh;
 }
 
-.site-nav .pill-nav-container {
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-@media (max-width: 768px) {
-  .site-nav {
-    height: 70px;
-  }
-
-  .site-nav .pill-nav-container {
-    left: 0;
-    transform: none;
-  }
-}
-
-.stuff-page {
+.app > main {
   position: relative;
-  width: 100%;
-  min-height: calc(100vh - 140px);
-  overflow: hidden;
-  background: #050505;
+  z-index: 1;
 }
 
-.stuff-page .plasma-container {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.stuff-page {
+.app > footer {
   position: relative;
-  width: 100%;
-  min-height: calc(100vh - 140px);
-  overflow: hidden;
-  background: #050505;
-}
-
-.stuff-plasma {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-
-.stuff-plasma .plasma-container {
-  width: 100%;
-  height: 100%;
-}
-
-.stuff-lanyard {
-  position: absolute;
-  inset: 0;
   z-index: 2;
 }
 
+.home-page,
+.projects-page,
+.interactions-page {
+  background: transparent;
+}
+
+/* Adaptive monochrome typography */
+.underline-header {
+  mix-blend-mode: difference;
+}
+
+.underline-nav-link,
+.underline-nav-link:hover,
+.underline-nav-link.is-active,
+.underline-nav-link:focus-visible {
+  color: #ffffff;
+  text-shadow: none;
+  font-size: 16px;
+}
+
+.projects-heading,
+.interactions-header {
+  color: #ffffff;
+  mix-blend-mode: difference;
+}
+
+/* Black navbar typography */
+.underline-header {
+  mix-blend-mode: normal;
+  background: transparent;
+}
+
+.underline-nav {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  padding: 0;
+}
+
+.underline-nav-link,
+.underline-nav-link:hover,
+.underline-nav-link.is-active,
+.underline-nav-link:focus-visible {
+  color: #000000;
+  text-shadow: none;
+}
+
+.underline-nav-link::after {
+  background: #000000;
+}
+
+.underline-nav-link:focus-visible {
+  outline-color: #000000;
+}
+
+/* Black navbar typography */
+.underline-header {
+  mix-blend-mode: normal;
+  background: transparent;
+}
+
+.underline-nav {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  padding: 0;
+}
+
+.underline-nav-link,
+.underline-nav-link:hover,
+.underline-nav-link.is-active,
+.underline-nav-link:focus-visible {
+  color: #000000;
+  text-shadow: none;
+}
+
+.underline-nav-link::after {
+  background: #000000;
+}
+
+.underline-nav-link:focus-visible {
+  outline-color: #000000;
+}
+
+/* Dark mesh typography */
+.underline-header,
+.projects-heading,
+.interactions-header {
+  mix-blend-mode: normal;
+  color: #ffffff;
+}
+
+.underline-nav-link,
+.underline-nav-link:hover,
+.underline-nav-link.is-active,
+.underline-nav-link:focus-visible {
+  color: #ffffff;
+  text-shadow: none;
+}
+
+.underline-nav-link::after {
+  background: #ffffff;
+}
+
+.underline-nav-link:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* Viewport layout and compact footer */
+.app {
+  --footer-height: 40px;
+  min-height: 100svh;
+}
+
+.app > main {
+  flex: 1 0 auto;
+  min-height: 0;
+}
+
+.app > .footer {
+  flex-shrink: 0;
+  min-height: var(--footer-height);
+  padding: 12px 16px;
+  font-size: 11px;
+  line-height: 16px;
+  color: rgba(255, 255, 255, 0.5);
+  text-align: center;
+  background: transparent;
+}
+
+.app .home-page,
+.app .catchup-page,
+.app .projects-page,
+.app .interactions-page {
+  min-height: calc(100svh - var(--footer-height));
+}
+
+
+/* Larger profile portrait */
+.profile-picture {
+  width: clamp(160px, 36vw, 220px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+
+.profile-picture {
+  width: clamp(160px, 38vw, 240px);
+  height: clamp(160px, 38vw, 240px);
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+
+/* Glossy glassmorphism navbar */
+.underline-header .underline-nav {
+  position: relative;
+  isolation: isolate;
+  padding: 8px 22px;
+  gap: 26px;
+  border-radius: 999px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0.04)
+  );
+
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.06);
+}
+
+.underline-header .underline-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12),
+    transparent 55%
+  );
+  z-index: -1;
+}
+
 @media (max-width: 768px) {
-  .stuff-lanyard {
-    display: none;
+  .underline-header .underline-nav {
+    padding: 6px 14px;
+    gap: 14px;
   }
 }
 
-.stuff-lanyard .lanyard-wrapper {
-  width: 100%;
-  height: 100%;
+/* Personal introduction layout */
+
+.home-page .home-content {
+  width: min(100%, 560px);
+  align-items: center;
+  text-align: center;
 }
 
-.maintenance-text {
-  position: absolute;
-  left: 50%;
-  bottom: 40px;
-  transform: translateX(-50%);
+@media (min-width: 1101px) {
+  .home-page {
+    justify-content: flex-start;
+    padding-left: clamp(80px, 17vw, 320px);
+  }
+}
 
-  z-index: 10;
+/* Dock directly below portrait */
 
+.home-page .home-content .hero-dock {
+  width: 100%;
+  height: 66px;
+  margin-top: 28px;
+  transform: none;
+  z-index: 5;
+}
+
+/* Personal information */
+
+.personal-introduction {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 28px;
+  animation: personal-intro-reveal 1.2s ease both;
+}
+
+.personal-name {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
   margin: 0;
-  color: rgba(255, 255, 255, 0.55);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-.site-nav {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 0;
-  z-index: 1000;
+.personal-name-prefix {
+  font-size: clamp(14px, 1.2vw, 19px);
+  font-weight: 400;
+  letter-spacing: 0.8px;
+  color: #b5b5b5;
+}
 
-  background: transparent;
+.personal-name-main {
+  font-size: clamp(28px, 3vw, 46px);
+  font-weight: 600;
+  letter-spacing: -1.5px;
+  line-height: 1.2;
+  color: #f5f5f5;
+}
+
+.personal-position {
+  margin: 18px 0 0;
+  font-size: 15px;
+  font-weight: 400;
+  color: #d0d0d0;
+}
+
+.personal-position a {
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.personal-position a:hover,
+.personal-position a:focus-visible {
+  color: #ef3549;
+}
+
+.personal-education {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 14px;
+}
+
+.personal-education p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #a3a3a3;
+}
+
+.personal-education p:last-child {
+  font-size: 12px;
+  letter-spacing: 0.8px;
+  color: #909090;
+}
+
+@keyframes personal-intro-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1100px) {
+  .home-page {
+    justify-content: center;
+    padding-inline: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-page {
+    padding-top: 110px;
+    padding-bottom: 40px;
+  }
+
+  .personal-introduction {
+    margin-top: 22px;
+  }
+
+  .personal-name-main {
+    font-size: 32px;
+  }
+
+  .home-page .home-content .hero-dock {
+    margin-top: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .personal-introduction {
+    animation: none;
+  }
+}
+
+/* University identity */
+
+.personal-institute {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+  color: #e0e0e0;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.personal-institute img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.personal-institute:hover {
+  opacity: 0.7;
+}
+
+/* Sri Lankan identity */
+
+.personal-country {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 5px;
+}
+
+.ceylon-shine {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+
+  background: linear-gradient(
+    110deg,
+    #b5b5b5 20%,
+    #8d153a 35%,
+    #ffbe29 43%,
+    #eb7400 50%,
+    #00534e 58%,
+    #ffbe29 65%,
+    #b5b5b5 80%
+  );
+
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: portfolio-ceylon-shine 5s linear infinite;
+}
+
+/* Original Arqeno golden lion */
+
+.golden-lion {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+
+  background: linear-gradient(
+    110deg,
+    #99701c 30%,
+    #c49a40 43%,
+    #fff2b5 50%,
+    #d4ad55 57%,
+    #99701c 70%
+  );
+
+  background-size: 250% 100%;
+
+  mask: url("/logos/lion-mask.webp") center / contain no-repeat;
+  -webkit-mask: url("/logos/lion-mask.webp") center / contain no-repeat;
+
+  animation: portfolio-gold-shine 4s linear infinite;
+}
+
+@keyframes portfolio-ceylon-shine {
+  from { background-position: 150% center; }
+  to { background-position: -50% center; }
+}
+
+@keyframes portfolio-gold-shine {
+  from { background-position: 150% center; }
+  to { background-position: -50% center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ceylon-shine {
+    animation: none;
+    background: none;
+    color: #ffbe29;
+    -webkit-text-fill-color: currentColor;
+  }
+
+  .golden-lion {
+    animation: none;
+    background: #d4ad55;
+  }
+}
+
+/* Home two-column introduction layout */
+
+@media (min-width: 1101px) {
+  .home-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    justify-content: center;
+    gap: clamp(24px, 4vw, 80px);
+    padding: 100px clamp(40px, 7vw, 140px) 50px;
+  }
+
+  .home-page .home-content {
+    width: 100%;
+    justify-self: center;
+  }
+
+  .home-page .home-introduction {
+    justify-self: center;
+  }
+}
+
+@media (max-width: 1100px) {
+  .home-page {
+    flex-direction: column;
+    justify-content: center;
+    gap: 64px;
+    padding: 120px 24px 60px;
+  }
+
+  .home-page .home-introduction {
+    width: min(100%, 570px);
+  }
+}
+
+@media (max-width: 768px) {
+  .home-page {
+    gap: 48px;
+    padding-inline: 24px;
+  }
+
+  .home-page .home-introduction {
+    max-width: 100%;
+  }
+
+  .journey-section {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 10px;
+  }
 }

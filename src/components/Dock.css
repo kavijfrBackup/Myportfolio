@@ -55,3 +55,203 @@
   color: #fff;
   transform: translateX(-50%);
 }
+
+/* Japanese Samurai Dock */
+
+.home-page .dock-panel {
+  background: rgba(18,18,18,0.75);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  transition: border-color 0.4s, box-shadow 0.4s;
+}
+
+.home-page .dock-panel:hover {
+  border-color: rgba(190,35,48,0.35);
+  box-shadow: 0 10px 35px rgba(180,15,30,0.12);
+}
+
+.home-page .dock-item {
+  background: linear-gradient(145deg,#292929,#141414);
+  border-color: rgba(255,255,255,0.1);
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.home-page .dock-item:hover,
+.home-page .dock-item:focus-visible {
+  border-color: rgba(255,55,70,0.7);
+  box-shadow:
+    0 0 18px rgba(220,25,45,0.22),
+    inset 0 0 12px rgba(220,25,45,0.08);
+}
+
+.home-page .dock-icon {
+  position: relative;
+  z-index: 2;
+}
+
+.dock-samurai-effect {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.dock-katana {
+  position: absolute;
+  top: 48%;
+  left: -25%;
+  width: 150%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ff334d,
+    #ffffff,
+    #ff334d,
+    transparent
+  );
+  box-shadow: 0 0 10px #ff203d;
+  transform: rotate(-38deg) scaleX(0);
+  opacity: 0;
+}
+
+.home-page .dock-item:hover .dock-katana,
+.home-page .dock-item:focus-visible .dock-katana {
+  animation: dock-katana-slash 0.55s ease-out both;
+}
+
+@keyframes dock-katana-slash {
+  0% {
+    opacity: 0;
+    transform: rotate(-38deg) scaleX(0);
+  }
+  30% {
+    opacity: 1;
+    transform: rotate(-38deg) scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-38deg) scaleX(1.2);
+  }
+}
+
+/* Crimson ink-brush underline */
+
+.dock-ink {
+  position: absolute;
+  bottom: -5px;
+  left: 5%;
+  width: 90%;
+  height: 4px;
+  background: #c62539;
+  clip-path: polygon(
+    0 45%, 12% 20%, 28% 35%,
+    52% 0, 78% 25%, 100% 50%,
+    83% 80%, 40% 100%, 10% 75%
+  );
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0;
+  transition: transform 0.35s, opacity 0.35s;
+}
+
+.home-page .dock-item:hover .dock-ink,
+.home-page .dock-item:focus-visible .dock-ink {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Japanese tooltip */
+
+.home-page .dock-label {
+  top: -3.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: rgba(12,12,12,0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(190,35,48,0.3);
+  padding: 8px 14px;
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.dock-kanji {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  color: #e84b5b;
+  text-shadow: 0 0 12px rgba(255,30,50,0.35);
+}
+
+.dock-english {
+  font-size: 10px;
+  color: #d0d0d0;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* Sakura particle burst */
+
+.dock-sakura {
+  position: absolute;
+  inset: 0;
+}
+
+.dock-sakura i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 8px;
+  border-radius: 75% 20% 75% 20%;
+  background: #e84255;
+  opacity: 0;
+}
+
+.home-page .dock-item:hover .dock-sakura i,
+.home-page .dock-item:focus-visible .dock-sakura i {
+  animation: dock-sakura-burst 0.85s ease-out both;
+  animation-delay: var(--delay);
+}
+
+@keyframes dock-sakura-burst {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateX(8px);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform:
+      rotate(var(--angle))
+      translateX(var(--travel))
+      rotate(180deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock-samurai-effect {
+    display: none;
+  }
+
+  .home-page .dock-item,
+  .home-page .dock-panel {
+    transition: none;
+  }
+}
+
+/* Additional clearance for Japanese tooltips */
+.home-page .hero-dock {
+  transform: translateY(40px);
+}
+
+@media (max-width: 768px) {
+  .home-page .hero-dock {
+    transform: translateY(20px);
+  }
+}

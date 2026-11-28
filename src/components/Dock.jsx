@@ -5,6 +5,35 @@ import { Children, cloneElement, useEffect, useMemo, useRef, useState } from 're
 
 import './Dock.css';
 
+
+const japaneseLabels = {
+  GitHub: "開発",
+  LinkedIn: "人脈",
+  Mail: "連絡",
+  Arqeno: "創造"
+};
+
+function SamuraiEffect() {
+  return (
+    <span className="dock-samurai-effect" aria-hidden="true">
+      <span className="dock-katana" />
+      <span className="dock-ink" />
+      <span className="dock-sakura">
+        {Array.from({ length: 8 }, (_, i) => (
+          <i
+            key={i}
+            style={{
+              "--angle": `${i * 45}deg`,
+              "--delay": `${i * 25}ms`,
+              "--travel": `${28 + (i % 3) * 12}px`
+            }}
+          />
+        ))}
+      </span>
+    </span>
+  );
+}
+
 function DockItem({ children, className = '', onClick, mouseX, spring, distance, magnification, baseItemSize, label }) {
   const ref = useRef(null);
   const isHovered = useMotionValue(0);
@@ -46,6 +75,7 @@ function DockItem({ children, className = '', onClick, mouseX, spring, distance,
       aria-label={label}
       onKeyDown={handleKeyDown}
     >
+      <SamuraiEffect />
       {Children.map(children, child => cloneElement(child, { isHovered }))}
     </motion.div>
   );
@@ -108,9 +138,9 @@ export default function Dock({
   return (
     <motion.div style={{ height, scrollbarWidth: 'none' }} className="dock-outer">
       <motion.div
-        onMouseMove={({ pageX }) => {
+        onMouseMove={({ clientX }) => {
           isHovered.set(1);
-          mouseX.set(pageX);
+          mouseX.set(clientX);
         }}
         onMouseLeave={() => {
           isHovered.set(0);
@@ -134,7 +164,12 @@ export default function Dock({
             label={item.label}
           >
             <DockIcon>{item.icon}</DockIcon>
-            <DockLabel>{item.label}</DockLabel>
+            <DockLabel>
+              <span className="dock-kanji" lang="ja">
+                {japaneseLabels[item.label] || ""}
+              </span>
+              <span className="dock-english">{item.label}</span>
+            </DockLabel>
           </DockItem>
         ))}
       </motion.div>

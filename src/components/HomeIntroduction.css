@@ -1,0 +1,226 @@
+.home-introduction {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 570px;
+  min-width: 0;
+  text-align: left;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.internship-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #83c99a;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  margin-bottom: 22px;
+  animation: journey-reveal 0.8s ease both;
+}
+
+.availability-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #79d397;
+  animation: availability-pulse 2.5s ease-in-out infinite;
+}
+
+.introduction-heading {
+  animation: journey-reveal 0.9s 0.1s ease both;
+}
+
+.introduction-heading h2 {
+  margin: 0;
+  color: #f0f0f0;
+  font-size: clamp(28px, 2.7vw, 44px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+}
+
+.introduction-heading h2 span {
+  display: block;
+  color: #e34455;
+}
+
+.introduction-heading p {
+  max-width: 500px;
+  margin: 18px 0 24px;
+  color: #b5b5b5;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.journey-sections {
+  display: flex;
+  flex-direction: column;
+}
+
+.journey-section {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 14px;
+  padding: 20px 0;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  animation: journey-reveal 0.9s ease both;
+}
+
+.journey-section:nth-child(1) {
+  animation-delay: 0.2s;
+}
+
+.journey-section:nth-child(2) {
+  animation-delay: 0.35s;
+}
+
+.journey-section:nth-child(3) {
+  animation-delay: 0.5s;
+}
+
+.journey-number {
+  color: #e34455;
+  font-family: "RoadRageBrush", Arial, sans-serif;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.journey-kanji {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: -1;
+  color: #d62d42;
+  font-family: serif;
+  font-size: 90px;
+  line-height: 1;
+  opacity: 0.035;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.journey-section:hover .journey-kanji {
+  opacity: 0.12;
+}
+
+.journey-content h3 {
+  margin: 0 0 8px;
+  color: #ededed;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.journey-content p {
+  margin: 0;
+  color: #b0b0b0;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.journey-link {
+  position: relative;
+  display: inline-block;
+  margin-top: 12px;
+  color: #e34455;
+  font-size: 12px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.journey-link::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: #e34455;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.journey-link:hover,
+.journey-link:focus-visible {
+  color: #ff6475;
+}
+
+.journey-link:hover::after,
+.journey-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.internship-interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.internship-interests span {
+  padding: 6px 9px;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #c5c5c5;
+  font-size: 10px;
+  letter-spacing: 0.3px;
+  transition: border-color 0.3s ease;
+}
+
+.internship-interests span:hover {
+  border-color: #e34455;
+}
+
+.journey-signature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  animation: journey-reveal 1s 0.65s ease both;
+}
+
+.journey-signature span:first-child {
+  font-family: serif;
+  font-size: 20px;
+  color: #e34455;
+}
+
+.journey-signature span:last-child {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #999;
+}
+
+@keyframes journey-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes availability-pulse {
+  0%, 100% {
+    box-shadow: 0 0 4px rgba(121,211,151,0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 12px rgba(121,211,151,0.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-introduction *,
+  .home-introduction *::after {
+    animation: none;
+    transition: none;
+  }
+}

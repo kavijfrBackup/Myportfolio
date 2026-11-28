@@ -1,0 +1,141 @@
+.underline-header .samurai-brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-right: auto;
+  padding: 4px 6px;
+  text-decoration: none;
+  background: transparent;
+}
+
+.samurai-brand-name {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  font-family: "RoadRageBrush", cursive;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 1.5px;
+  color: #eeeeee;
+}
+
+/* Japanese golden dragon texture */
+
+.dragon-reveal {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background-image: url("/branding/dragon/texture.webp");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  mask-image: linear-gradient(
+    105deg,
+    transparent 0%,
+    transparent 30%,
+    black 43%,
+    black 57%,
+    transparent 70%,
+    transparent 100%
+  );
+
+  mask-size: 300% 100%;
+  mask-repeat: no-repeat;
+
+  animation: dragon-reveal-wave 6s linear infinite;
+}
+
+/* Curved golden energy */
+
+.dragon-energy {
+  position: absolute;
+  width: 120%;
+  height: 160%;
+  left: -10%;
+  top: -30%;
+  overflow: visible;
+  pointer-events: none;
+
+  mask-image: linear-gradient(
+    105deg,
+    transparent 0%,
+    transparent 35%,
+    black 48%,
+    black 52%,
+    transparent 65%,
+    transparent 100%
+  );
+
+  mask-size: 300% 100%;
+  mask-repeat: no-repeat;
+
+  animation: dragon-reveal-wave 6s linear infinite;
+}
+
+.dragon-energy-glow {
+  fill: none;
+  stroke: #ffb000;
+  stroke-width: 4;
+  filter: blur(3px);
+}
+
+.dragon-energy-core {
+  fill: none;
+  stroke: #fff0b0;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 3px #ffb000);
+}
+
+/* Three-second sweep, three-second idle */
+
+@keyframes dragon-reveal-wave {
+  0% {
+    mask-position: 100% center;
+    opacity: 0;
+  }
+
+  5% {
+    opacity: 1;
+  }
+
+  45% {
+    opacity: 1;
+  }
+
+  50% {
+    mask-position: 0% center;
+    opacity: 0;
+  }
+
+  100% {
+    mask-position: 0% center;
+    opacity: 0;
+  }
+}
+
+.samurai-brand:focus-visible {
+  outline: 1px solid #c4263b;
+  outline-offset: 5px;
+}
+
+@media (max-width: 768px) {
+  .samurai-brand-name {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dragon-reveal,
+  .dragon-energy {
+    display: none;
+    animation: none;
+  }
+}

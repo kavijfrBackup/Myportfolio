@@ -1,30 +1,43 @@
-import { useLocation } from "react-router-dom";
-import PillNav from "./PillNav";
-import TechText from "./TechText";
+import { Link } from "react-router-dom";
+import UnderlineNav from "./UnderlineNav";
+import "./SamuraiBrand.css";
 
-function Navbar() {
-  const location = useLocation();
-
-  const items = [
-    { label: "Home", href: "/" },
-    { label: "Projects", href: "/projects" },
-    { label: "Interactions", href: "/stuff" }
-  ];
-
+export default function Navbar() {
   return (
-    <header className="site-nav">
-      <PillNav
-        animatedBrand={<TechText text="KAVIJFR" fontSize={42} />}
-        items={items}
-        activeHref={location.pathname}
-        baseColor="#050505"
-        pillColor="#f5f5f5"
-        pillTextColor="#050505"
-        hoveredPillTextColor="#f5f5f5"
-        initialLoadAnimation
-      />
+    <header className="underline-header">
+      <Link
+        to="/"
+        className="samurai-brand"
+        aria-label="KAVIJFR — Home"
+      >
+        <span className="samurai-brand-name">
+          KAVIJFR
+
+          <span
+            className="dragon-reveal"
+            aria-hidden="true"
+          >
+            KAVIJFR
+          </span>
+
+          <svg
+            className="dragon-energy"
+            viewBox="0 0 200 60"
+            aria-hidden="true"
+          >
+            <path
+              className="dragon-energy-glow"
+              d="M-10 38 C30 38 35 4 70 18 S105 55 135 30 S175 15 210 25"
+            />
+            <path
+              className="dragon-energy-core"
+              d="M-10 38 C30 38 35 4 70 18 S105 55 135 30 S175 15 210 25"
+            />
+          </svg>
+        </span>
+      </Link>
+
+      <UnderlineNav />
     </header>
   );
 }
-
-export default Navbar;

@@ -1,0 +1,248 @@
+.catchup-page {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  padding: 100px 20px 60px;
+  background: transparent;
+  color: #ffffff;
+}
+
+.catchup-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+}
+
+.catchup-content h1 {
+  margin: 0;
+  font-size: clamp(40px, 6vw, 68px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.catchup-subtitle {
+  margin: 16px 0 36px;
+  font-size: 16px;
+  color: #bcbcbc;
+  line-height: 1.6;
+}
+
+.catchup-stepper {
+  text-align: left;
+}
+
+.catchup-stepper .stepper__body {
+  padding-top: 16px;
+}
+
+.catchup-stepper .stepper__pane--leaving {
+  visibility: hidden;
+}
+
+.catchup-composer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px 10px 20px;
+  min-height: 60px;
+  background: #111111;
+  border: 1px solid #363636;
+  border-radius: 32px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+}
+
+.catchup-composer::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 45%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffffff,
+    transparent
+  );
+  box-shadow: 0 0 12px rgba(255,255,255,0.5);
+  animation: catchup-glow 4s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes catchup-glow {
+  from {
+    transform: translateX(-30%);
+    opacity: 0.4;
+  }
+
+  to {
+    transform: translateX(150%);
+    opacity: 0.9;
+  }
+}
+
+.catchup-composer input,
+.catchup-composer textarea {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.catchup-composer textarea {
+  resize: vertical;
+  min-height: 28px;
+  max-height: 160px;
+}
+
+.catchup-composer input::placeholder,
+.catchup-composer textarea::placeholder {
+  color: #999999;
+}
+
+.catchup-composer:focus-within {
+  border-color: #777777;
+}
+
+.catchup-composer button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: #eeeeee;
+  color: #111111;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.catchup-composer button:hover:not(:disabled) {
+  background: #ffffff;
+  transform: scale(1.05);
+}
+
+.catchup-composer button:disabled {
+  background: #292929;
+  color: #777777;
+  cursor: not-allowed;
+}
+
+.catchup-composer button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+.catchup-composer .catchup-send {
+  width: auto;
+  padding: 0 16px;
+  gap: 7px;
+  border-radius: 24px;
+  font-size: 14px;
+}
+
+.catchup-email {
+  margin-top: 26px;
+  font-size: 14px;
+  color: #bcbcbc;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.catchup-email:hover {
+  color: #ffffff;
+}
+
+.catchup-status {
+  margin-top: 16px;
+  font-size: 14px;
+  color: #cccccc;
+}
+
+@media (max-width: 480px) {
+  .catchup-page {
+    padding-inline: 14px;
+  }
+
+  .catchup-subtitle {
+    font-size: 14px;
+  }
+
+  .catchup-composer {
+    padding-left: 14px;
+  }
+
+  .catchup-composer input,
+  .catchup-composer textarea {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catchup-composer::after {
+    animation: none;
+    left: 27.5%;
+  }
+
+  .catchup-composer button {
+    transition: none;
+  }
+}
+
+.catchup-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.catchup-success {
+  padding: 22px 16px;
+  text-align: center;
+  color: #ffffff;
+  font-size: 18px;
+}
+
+
+.catchup-composer input {
+  color-scheme: dark;
+}
+
+.catchup-composer input:-webkit-autofill,
+.catchup-composer input:-webkit-autofill:hover,
+.catchup-composer input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #ffffff !important;
+  -webkit-box-shadow: 0 0 0 1000px #111111 inset !important;
+  caret-color: #ffffff;
+}
+
+
+.catchup-page {
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.catchup-content {
+  position: relative;
+  z-index: 2;
+}

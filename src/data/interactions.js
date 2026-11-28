@@ -13,6 +13,135 @@ const screenshots = [
 
 export const interactions = [
   {
+    id: "arqeno-website",
+    name: "ARQENO",
+    subtitle: "Official Corporate Website",
+    status: "Live · Actively Maintained",
+    category: "Corporate Project",
+    platform: "Website",
+    year: "2026 – Present",
+    role: "Website Designer, Developer & Maintainer",
+    organization: "ARQENO",
+    reference: {
+      label: "Visit Official Website",
+      url: "https://arqeno.work/"
+    },
+    description: [
+      "Designed, developed and actively maintain the official corporate website of ARQENO, a technology and engineering startup co-founded with two fellow undergraduates.",
+      "The website establishes the company's digital identity, showcases its engineering services, products and commercial projects, and provides a professional platform for client engagement."
+    ],
+    technologies: [
+      {
+        label: "Frontend",
+        items: ["Next.js", "React", "TypeScript"]
+      },
+      {
+        label: "Styling & Animation",
+        items: ["Tailwind CSS", "Motion"]
+      },
+      {
+        label: "Quality Assurance",
+        items: ["Playwright"]
+      },
+      {
+        label: "Deployment & Version Control",
+        items: ["Cloudflare Pages", "Git", "GitHub"]
+      }
+    ],
+    screenshots: [],
+    menuPlacement: "showcase",
+    menuSections: [
+      {
+        label: "Project Overview",
+        children: [
+          {
+            value: "context",
+            label: "Project Context",
+            description: "ARQENO required a professional digital presence to communicate its identity, engineering capabilities, services and commercial work."
+          },
+          {
+            value: "objectives",
+            label: "Business Objectives",
+            points: [
+              "Establish a professional corporate identity",
+              "Showcase engineering services and products",
+              "Present commercial projects",
+              "Support client engagement"
+            ]
+          }
+        ]
+      },
+      {
+        label: "Design & Development",
+        children: [
+          {
+            value: "design",
+            label: "UI/UX & Visual Identity",
+            description: "Designed the website around a clean, monochromatic corporate identity with custom visual components, typography and interactive animations."
+          },
+          {
+            value: "responsive",
+            label: "Responsive Engineering",
+            description: "Developed responsive layouts and reusable components for desktop, tablet and mobile devices."
+          },
+          {
+            value: "architecture",
+            label: "Website Architecture",
+            description: "Built using the Next.js App Router, TypeScript and reusable React components with static site generation."
+          },
+          {
+            value: "seo",
+            label: "Search Engine Optimization",
+            description: "Implemented page metadata, canonical URLs, sitemap generation and structured website information."
+          }
+        ]
+      },
+      {
+        label: "Quality & Infrastructure",
+        children: [
+          {
+            value: "testing",
+            label: "Software Quality Assurance",
+            description: "Used Playwright browser automation to validate navigation, responsive behavior and website functionality."
+          },
+          {
+            value: "deployment",
+            label: "Production Deployment",
+            description: "Deployed the website through Cloudflare Pages with GitHub-based source control and a custom corporate domain."
+          },
+          {
+            value: "maintenance",
+            label: "Ongoing Maintenance",
+            description: "Responsible for website updates, content management, interface improvements, technical maintenance and production reliability."
+          }
+        ]
+      },
+      {
+        label: "My Responsibilities",
+        children: [
+          {
+            value: "role",
+            label: "Design, Development & Maintenance",
+            heading: "Website Designer, Developer & Maintainer",
+            points: [
+              "Website design and visual direction",
+              "Frontend architecture and implementation",
+              "Responsive interface development",
+              "Software quality assurance",
+              "SEO and deployment configuration",
+              "Ongoing website maintenance"
+            ]
+          },
+          {
+            value: "leadership",
+            label: "Co-Founder & CEO",
+            description: "Alongside my technical responsibilities, I serve as Co-Founder and CEO of ARQENO, contributing to its strategic direction, engineering initiatives and business development."
+          }
+        ]
+      }
+    ]
+  },
+  {
     id: "isuru-villa",
     name: "Isuru Villa",
     subtitle: "Villa Management System",
