@@ -9,10 +9,10 @@ import "./Interactions.css";
 
 const ACCENT = "#ffffff";
 
-function ScreenshotGallery({ project, onPreview }) {
+function ScreenshotGallery({ projectId, screenshots, onPreview }) {
   const galleryRef = useRef(null);
   const [width, setWidth] = useState(0);
-  const hasScreenshots = project.screenshots.length > 0;
+  const hasScreenshots = screenshots.length > 0;
 
   useEffect(() => {
     const gallery = galleryRef.current;
@@ -29,14 +29,14 @@ function ScreenshotGallery({ project, onPreview }) {
   }
 
   const cardSize = Math.min(270, width * 0.49);
-  const spread = Math.min(68, (width - cardSize) * 0.72 / Math.max(1, project.screenshots.length - 1));
+  const spread = Math.min(68, (width - cardSize) * 0.72 / Math.max(1, screenshots.length - 1));
 
   return (
     <div className="work-gallery" ref={galleryRef} role="group" aria-label="Project screenshots">
       {width > 0 && (
         <BounceCards
-          key={project.id}
-          images={project.screenshots}
+          key={projectId}
+          images={screenshots}
           containerWidth={width}
           containerHeight={Math.max(124, Math.ceil(cardSize / 1.7 + 50))}
           cardSize={cardSize}
@@ -50,7 +50,7 @@ function ScreenshotGallery({ project, onPreview }) {
           borderWidth={1}
           borderColor="#614d75"
           radius={9}
-          onCardClick={index => onPreview(project.screenshots[index])}
+          onCardClick={index => onPreview(screenshots[index])}
         />
       )}
     </div>
@@ -82,8 +82,8 @@ function ScreenshotDialog({ screenshot, onClose }) {
   );
 }
 
-function UpcomingDevelopments({ developments = [] }) {
-  if (!developments.length) return null;
+function UpcomingDevelopments({ developments }) {
+  if (!Array.isArray(developments) || !developments.length) return null;
 
   return (
     <ul className="work-upcoming" aria-label="Upcoming developments">
@@ -98,10 +98,15 @@ function UpcomingDevelopments({ developments = [] }) {
 }
 
 function TechnologyStack({ groups, title }) {
+  const populatedGroups = Array.isArray(groups)
+    ? groups.filter(({ items }) => Array.isArray(items) && items.length > 0)
+    : [];
+  if (!populatedGroups.length) return null;
+
   return (
     <div className="work-tech" role="group" aria-label={title ?? "Project technology stack"}>
       {title && <h3>{title}</h3>}
-      {groups.map(({ label, items }) => (
+      {populatedGroups.map(({ label, items }) => (
         <p key={label ?? "technologies"}>
           {label && <strong>{label} · </strong>}
           {items.join(" · ")}
@@ -119,8 +124,8 @@ function ProjectDetails({ item, screenshots, onPreview, announce = true }) {
       <h3>{item.label}</h3>
       {item.heading && <p className="work-detail-heading">{item.heading}</p>}
       {item.description && <p>{item.description}</p>}
-      {item.paragraphs?.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-      {item.points && (
+      {Array.isArray(item.paragraphs) && item.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+      {Array.isArray(item.points) && item.points.length > 0 && (
         <ul>
           {item.points.map(point => <li key={point}>{point}</li>)}
         </ul>
@@ -138,6 +143,7 @@ function ProductionDetailsContent({ projectIndex }) {
   const [menuItem, setMenuItem] = useState(null);
   const [screenshot, setScreenshot] = useState(null);
   const project = interactions[projectIndex];
+  const screenshots = Array.isArray(project.screenshots) ? project.screenshots : [];
   const defaultItem = project.menuSections[0].children[0];
   const selectedItem = menuItem || defaultItem;
   const selectedSection = project.menuSections.find(({ children }) => children.includes(selectedItem));
@@ -191,13 +197,13 @@ function ProductionDetailsContent({ projectIndex }) {
             )}
             <UpcomingDevelopments developments={project.upcomingDevelopments} />
             {project.tagline && <p className="work-tagline">{project.tagline}</p>}
-            {project.description && (
+            {Array.isArray(project.description) && project.description.length > 0 && (
               <div className="work-project-description">
                 {project.description.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
               </div>
             )}
 
-            <ScreenshotGallery key={project.id} project={project} onPreview={setScreenshot} />
+            <ScreenshotGallery key={project.id} projectId={project.id} screenshots={screenshots} onPreview={setScreenshot} />
 
             <TechnologyStack groups={project.technologies} title={project.technologyLabel} />
             {project.reference && (
@@ -227,7 +233,7 @@ function ProductionDetailsContent({ projectIndex }) {
             {!showInCenter && (
               <ProjectDetails
                 item={selectedItem}
-                screenshots={project.screenshots}
+                screenshots={screenshots}
                 onPreview={setScreenshot}
               />
             )}
@@ -238,7 +244,7 @@ function ProductionDetailsContent({ projectIndex }) {
               <ProjectDetails
                 announce={false}
                 item={selectedItem}
-                screenshots={project.screenshots}
+                screenshots={screenshots}
                 onPreview={setScreenshot}
               />
             )}
@@ -271,12 +277,15 @@ export default function ProductionDetails() {
   }
 
   const project = interactions[index];
+  const description = Array.isArray(project.description) && project.description.length > 0
+    ? project.description.join(" ")
+    : project.subtitle;
 
   return (
     <>
       <PageSEO
         title={`${project.name} | KAVIJFR`}
-        description={project.description.join(" ").slice(0, 160)}
+        description={description.slice(0, 160)}
         canonical={`https://kavija.arqeno.work/production/${slug}`}
       />
       <ProductionDetailsContent key={slug} projectIndex={index} />

@@ -27,6 +27,8 @@ function ProjectContent({ project }) {
           {project.status && (
             <p className="sandbox-detail-status">{project.status}</p>
           )}
+          {project.version && <p>Version {project.version}</p>}
+          {project.license && <p>License · {project.license}</p>}
 
           {[project.description].flat().map(paragraph => (
             <p key={paragraph}>{paragraph}</p>
@@ -212,6 +214,18 @@ function ProjectContent({ project }) {
             {project.action.type === "github"
               ? "View Case Study"
               : "View Official Product"}
+          </a>
+        )}
+        {project.repository && (
+          <a className="project-action" href={project.repository} target="_blank" rel="noopener noreferrer">
+            <FaGithub size={18} aria-hidden="true" />
+            View Repository
+          </a>
+        )}
+        {project.release && (
+          <a className="project-action" href={project.release} target="_blank" rel="noopener noreferrer">
+            <ExternalLink size={18} aria-hidden="true" />
+            View Official Release
           </a>
         )}
       </article>

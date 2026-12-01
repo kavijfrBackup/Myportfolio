@@ -5,9 +5,10 @@ export const projects = [
     wheelName: "ProjectFlow",
     title: "ProjectFlow",
     subtitle: "Enterprise Project & Workflow Management System",
-    status: "In Development",
+    status: "Released — Public Beta",
+    version: "v1.0.0-beta.1",
+    license: "AGPL-3.0-only",
     category: "Full-Stack Enterprise Application",
-    developmentModel: "Proprietary Software",
     developmentCompany: "Arqeno",
     role: "Software Engineer | Full-Stack Developer",
     description: [
@@ -19,7 +20,7 @@ export const projects = [
       { label: "Backend", items: ["Java", "Spring Boot", "Spring Security", "REST APIs"] },
       { label: "Database and Infrastructure", items: ["PostgreSQL", "Supabase", "Flyway", "Docker"] },
       { label: "Security", items: ["JWT Authentication", "OAuth 2.0 Resource Server", "ES256 Signature Verification", "Role-Based Access Control"] },
-      { label: "Testing", items: ["JUnit", "Spring Boot Integration Testing"] }
+      { label: "Testing and CI", items: ["JUnit", "Spring Boot Integration Testing", "GitHub Actions"] }
     ],
     capabilities: [
       "Multi-tenant organization management",
@@ -30,11 +31,39 @@ export const projects = [
       "Task comments and watchers",
       "Agile backlog and sprint planning",
       "Sprint lifecycle management",
+      "Team messaging",
+      "Project analytics",
       "Secure authentication and authorization",
       "Structured database migrations",
       "Automated backend testing"
     ],
-    action: { type: "arqeno", url: "https://arqeno.work/products/projectflow/" }
+    action: { type: "arqeno", url: "https://arqeno.work/products/projectflow/" },
+    repository: "https://github.com/kaviigfr/ProjectFlow",
+    release: "https://github.com/kaviigfr/ProjectFlow/releases/tag/v1.0.0-beta.1"
+  },
+  {
+    wheelName: "ProjectFlow-QA",
+    title: "ProjectFlow-QA",
+    status: "Released",
+    version: "v1.0.0",
+    license: "MIT applies only to five framework files.",
+    description: "A software quality engineering project for ProjectFlow covering functional and regression testing, browser and API automation, database validation, and performance and security testing.",
+    tech: [
+      "Playwright", "Selenium", "Postman", "Newman", "REST Assured", "JUnit 5",
+      "Mockito", "Apache JMeter", "OWASP ZAP", "PostgreSQL", "GitHub Actions"
+    ],
+    testingValidation: [
+      "24 mapped requirements and 27 designed manual test cases",
+      "19 full and 5 partial automated requirement mappings",
+      "Functional and regression testing",
+      "Browser and API automation",
+      "Database validation",
+      "Performance and security testing",
+      "Six passing database-free GitHub Actions CI jobs"
+    ],
+    repository: "https://github.com/kaviigfr/ProjectFlow-QA",
+    release: "https://github.com/kaviigfr/ProjectFlow-QA/releases/tag/v1.0.0",
+    image: "/projects/projectflow.jpg"
   },
   {
     wheelName: "Dorm Maintenance",
@@ -274,6 +303,7 @@ const securityProjects = [
 
 const cardMetadata = [
   ["projectflow", "Enterprise SaaS", "workflow", 780],
+  ["projectflow-qa", "Software Quality Engineering", "shield", 780],
   ["dorm-maintenance", "Desktop Application", "building", 560],
   ["inventory-management", "Business Management", "package", 680],
   ["results-management", "Educational Software", "graduation", 580],
@@ -297,7 +327,7 @@ export const sandboxProjects = [
     slug,
     cardCategory: category,
     icon,
-    image: `/projects/${slug}.jpg`,
+    image: project.image ?? `/projects/${slug}.jpg`,
     width: 600,
     height
   };

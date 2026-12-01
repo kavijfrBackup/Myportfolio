@@ -257,6 +257,10 @@ main {
   background: rgba(180, 151, 207, 0.19);
 }
 
+.project-action + .project-action {
+  margin-inline-start: 8px;
+}
+
 .project-action:focus-visible {
   outline: 2px solid var(--project-accent);
   outline-offset: 4px;
