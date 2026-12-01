@@ -5,6 +5,7 @@ import { FaGithub } from "react-icons/fa";
 
 import LineSidebar from "../components/LineSidebar";
 import PageSEO from "../components/PageSEO";
+import { sandboxSEO } from "../data/projectSEO";
 import { sandboxProjects } from "../data/projects";
 import "./ProjectDetails.css";
 
@@ -250,11 +251,7 @@ export default function ProjectDetails() {
 
       {project ? (
         <>
-          <PageSEO
-            title={`${project.title} | kavijfr`}
-            description={[project.description].flat()[0]}
-            canonical={`https://kavija.arqeno.work/sandbox/${project.slug}`}
-          />
+          <PageSEO {...sandboxSEO(project)} />
 
           <ProjectContent key={slug} project={project} />
         </>

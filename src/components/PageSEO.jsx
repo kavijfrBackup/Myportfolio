@@ -3,7 +3,8 @@ import { useEffect } from "react";
 function PageSEO({
   title,
   description,
-  canonical
+  canonical,
+  image = "https://kavija.arqeno.work/og-image.png"
 }) {
   useEffect(() => {
     document.title = title;
@@ -66,6 +67,17 @@ function PageSEO({
       description
     );
 
+    setMeta('meta[property="og:image"]', "content", image);
+    setMeta('meta[name="twitter:image"]', "content", image);
+
+    if (image.endsWith("/og-image.png")) {
+      setMeta('meta[property="og:image:width"]', "content", "1200");
+      setMeta('meta[property="og:image:height"]', "content", "630");
+    } else {
+      document.querySelector('meta[property="og:image:width"]')?.remove();
+      document.querySelector('meta[property="og:image:height"]')?.remove();
+    }
+
     let canonicalLink =
       document.querySelector('link[rel="canonical"]');
 
@@ -85,7 +97,7 @@ function PageSEO({
       "href",
       canonical
     );
-  }, [title, description, canonical]);
+  }, [title, description, canonical, image]);
 
   return null;
 }

@@ -1,4 +1,5 @@
 import PageSEO from "../components/PageSEO";
+import { productionSEO } from "../data/projectSEO";
 import { Link, useParams } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { CodeXml } from "lucide-react";
@@ -277,17 +278,9 @@ export default function ProductionDetails() {
   }
 
   const project = interactions[index];
-  const description = Array.isArray(project.description) && project.description.length > 0
-    ? project.description.join(" ")
-    : project.subtitle;
-
   return (
     <>
-      <PageSEO
-        title={`${project.name} | KAVIJFR`}
-        description={description.slice(0, 160)}
-        canonical={`https://kavija.arqeno.work/production/${slug}`}
-      />
+      <PageSEO {...productionSEO(project)} />
       <ProductionDetailsContent key={slug} projectIndex={index} />
     </>
   );

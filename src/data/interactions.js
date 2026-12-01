@@ -1,19 +1,15 @@
-import dashboardImage from "../assets/isuru/dashboard.png";
-import stayImage from "../assets/isuru/add-record.png";
-import roomsImage from "../assets/isuru/rooms.png";
-import incomeImage from "../assets/isuru/income.png";
-
 const technologies = [{ items: ["React", "Electron", "Spring Boot", "PostgreSQL"] }];
 const screenshots = [
-  { id: "dashboard", src: dashboardImage, alt: "Isuru Villa operations dashboard" },
-  { id: "stay", src: stayImage, alt: "Isuru Villa stay creation screen" },
-  { id: "rooms", src: roomsImage, alt: "Isuru Villa room management screen" },
-  { id: "income", src: incomeImage, alt: "Isuru Villa income tracking screen" }
+  { id: "dashboard", src: "/production/isuru-villa-dashboard.png", alt: "Isuru Villa operations dashboard" },
+  { id: "stay", src: new URL("../assets/isuru/add-record.png", import.meta.url).href, alt: "Isuru Villa stay creation screen" },
+  { id: "rooms", src: new URL("../assets/isuru/rooms.png", import.meta.url).href, alt: "Isuru Villa room management screen" },
+  { id: "income", src: new URL("../assets/isuru/income.png", import.meta.url).href, alt: "Isuru Villa income tracking screen" }
 ];
 
 export const interactions = [
   {
     id: "arqeno-website",
+    coverImage: "/production/arqeno.png",
     name: "ARQENO",
     subtitle: "Official Corporate Website",
     status: "Live · Actively Maintained",
@@ -143,6 +139,7 @@ export const interactions = [
   },
   {
     id: "isuru-villa",
+    coverImage: "/production/isuru-villa.webp",
     name: "Isuru Villa",
     subtitle: "Villa Management System",
     status: "Completed",
@@ -255,6 +252,7 @@ export const interactions = [
   },
   {
     id: "bossone-lk",
+    coverImage: "/production/bossone.jpg",
     name: "BOSSONE.LK",
     subtitle: "B2B Wholesale Salon Marketplace & Business Management Platform",
     tagline: "Discover. Order. Manage. Deliver.",
@@ -447,6 +445,7 @@ export const interactions = [
   },
   {
     id: "slf-health-service-union",
+    coverImage: "/production/slf.jpeg",
     name: "SLF Health Service Union",
     subtitle: "Enterprise Administration & Digital Transformation",
     tagline: "Connecting people, information and administration.",

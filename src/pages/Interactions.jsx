@@ -3,16 +3,9 @@ import CircularGallery from "../components/CircularGallery";
 import { interactions } from "../data/interactions";
 import "./Production.css";
 
-const logos = {
-  "arqeno-website": "/production/arqeno.png",
-  "isuru-villa": "/production/isuru-villa.webp",
-  "bossone-lk": "/production/bossone.jpg",
-  "slf-health-service-union": "/production/slf.jpeg"
-};
-
 const galleryItems = interactions.map(project => ({
   id: project.id,
-  image: logos[project.id],
+  image: project.coverImage,
   text: project.name,
   alt: `${project.name} logo`,
   description: project.subtitle
